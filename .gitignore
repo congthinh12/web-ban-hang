@@ -1,0 +1,45 @@
+# Environment & Secrets
+.env
+.env.local
+.env.*.local
+!.env.example
+
+# Dependencies
+/vendor/
+/node_modules/
+composer.phar
+
+# Uploaded user files (keep directory structure)
+/public/uploads/*
+!/public/uploads/.gitkeep
+!/public/uploads/products/
+/public/uploads/products/*
+!/public/uploads/products/.gitkeep
+
+# Logs, Cache & Temp files
+*.log
+*.tmp
+*.bak
+*.swp
+/storage/logs/*
+/storage/cache/*
+/tmp/
+
+# Docker local overrides & database dumps
+docker-compose.override.yml
+*.sql.gz
+*.dump
+
+# IDE & Editors
+.vscode/
+.idea/
+*.sublime-project
+*.sublime-workspace
+
+# Operating System files
+.DS_Store
+.DS_Store?
+._*
+Thumbs.db
+ehthumbs.db
+Desktop.ini

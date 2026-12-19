@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" width="400" height="300">
+  <rect width="400" height="300" fill="#ecfdf5"/>
+  <circle cx="200" cy="145" r="85" fill="#ffffff" opacity="0.85"/>
+  <path d="M175 70 h50 v35 h-50 z M175 195 h50 v35 h-50 z M160 105 h80 a16 16 0 0 1 16 16 v58 a16 16 0 0 1 -16 16 h-80 a16 16 0 0 1 -16 -16 v-58 a16 16 0 0 1 16 -16 z" fill="none" stroke="#059669" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="200" y="265" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="700" fill="#059669" letter-spacing="1.5">WATCH S2</text>
+</svg>

@@ -1,0 +1,67 @@
+services:
+  web:
+    build: .
+    container_name: aura_store_web
+    ports:
+      - "8000:80"
+    volumes:
+      - .:/var/www/html
+    environment:
+      APP_NAME: "Aura Store"
+      APP_ENV: local
+      APP_DEBUG: "true"
+      APP_URL: http://localhost:8000
+      DB_CONNECTION: mysql
+      DB_HOST: db
+      DB_PORT: 3306
+      DB_DATABASE: aura_store
+      DB_USERNAME: aura_user
+      DB_PASSWORD: aura_password
+      DB_CHARSET: utf8mb4
+    depends_on:
+      db:
+        condition: service_healthy
+
+  db:
+    image: mysql:8.0
+    container_name: aura_store_db
+    command: --character-set-server=utf8mb4 --collation-server=utf8mb4_unicode_ci
+    environment:
+      MYSQL_ROOT_PASSWORD: root_password
+      MYSQL_DATABASE: aura_store
+      MYSQL_USER: aura_user
+      MYSQL_PASSWORD: aura_password
+    ports:
+      - "3306:3306"
+    volumes:
+      - db_data:/var/lib/mysql
+      - ./database/migrations/001_init.sql:/docker-entrypoint-initdb.d/01_init.sql:ro
+      - ./database/seeds/sample_data.sql:/docker-entrypoint-initdb.d/02_seed.sql:ro
+      - ./database/migrations/002_ecommerce_upgrades.sql:/docker-entrypoint-initdb.d/03_upgrades.sql:ro
+      - ./database/seeds/sample_upgrades.sql:/docker-entrypoint-initdb.d/04_seed_upgrades.sql:ro
+      - ./database/migrations/003_enterprise_features.sql:/docker-entrypoint-initdb.d/05_enterprise.sql:ro
+      - ./database/seeds/sample_enterprise.sql:/docker-entrypoint-initdb.d/06_seed_enterprise.sql:ro
+      - ./database/migrations/004_growth_features.sql:/docker-entrypoint-initdb.d/07_growth.sql:ro
+      - ./database/seeds/sample_growth.sql:/docker-entrypoint-initdb.d/08_seed_growth.sql:ro
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-u", "root", "-proot_password"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  phpmyadmin:
+    image: phpmyadmin:latest
+    container_name: aura_store_phpmyadmin
+    ports:
+      - "8080:80"
+    environment:
+      PMA_HOST: db
+      PMA_PORT: 3306
+      PMA_USER: root
+      PMA_PASSWORD: root_password
+    depends_on:
+      db:
+        condition: service_healthy
+
+volumes:
+  db_data:

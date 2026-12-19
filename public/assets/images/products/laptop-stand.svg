@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" width="400" height="300">
+  <rect width="400" height="300" fill="#f8fafc"/>
+  <circle cx="200" cy="145" r="85" fill="#ffffff" opacity="0.85"/>
+  <path d="M120 200 L200 110 L280 200 M140 200 h120" fill="none" stroke="#475569" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="200" y="265" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="700" fill="#475569" letter-spacing="1.5">ERGOSTAND</text>
+</svg>
